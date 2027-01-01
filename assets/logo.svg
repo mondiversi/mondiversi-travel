@@ -1,1 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#f8efd4" stroke="#267469" stroke-width="3"/><path stroke="#267469" stroke-width="3" d="M28 5v6M28 45v6M5 28h6M45 28h6"/><path fill="#e2653e" d="M41 12 23 24l10 8z"/><path fill="#185755" d="M15 44l8-20 10 8z"/><circle cx="28" cy="28" r="3" fill="#fffbed"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Mondiversi · Viaggi</title>
+  <defs>
+    <linearGradient id="brass" x1=".1" y1=".1" x2=".95" y2=".95">
+      <stop stop-color="#b66a24"/><stop offset=".18" stop-color="#ffdc7f"/>
+      <stop offset=".34" stop-color="#fff5bb"/><stop offset=".5" stop-color="#d18a31"/>
+      <stop offset=".71" stop-color="#ffce65"/><stop offset="1" stop-color="#91481e"/>
+    </linearGradient>
+    <radialGradient id="sea" cx=".35" cy=".29" r=".72">
+      <stop stop-color="#147882"/><stop offset=".6" stop-color="#0b485b"/><stop offset="1" stop-color="#042537"/>
+    </radialGradient>
+    <path id="marks" d="M0-46v5M-6-45.5l.4 3M6-45.5l-.4 3M-12-44.5l1 3.8M12-44.5l-1 3.8M-17.5-42.5l1 2.4M17.5-42.5l-1 2.4"/>
+    <g id="point">
+      <path d="M-9-8 0-40 9-8 0 0Z" fill="#ffdfa1"/>
+      <path d="M0-40 9-8 0 0Z" fill="#bf792a"/>
+      <path d="M0-40 0-9-9-8Z" fill="#fff5c3"/>
+    </g>
+    <g id="axes">
+      <use href="#point"/><use href="#point" transform="rotate(90)"/>
+      <use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+    </g>
+    <g id="quarter">
+      <use href="#marks"/><use href="#marks" transform="rotate(45)"/>
+    </g>
+  </defs>
+  <g transform="translate(60 68)">
+    <g transform="rotate(45)">
+      <circle cy="-69" r="13" fill="none" stroke="#572e16" stroke-width="9"/>
+      <circle cy="-69" r="13" fill="none" stroke="url(#brass)" stroke-width="5"/>
+      <rect x="-11" y="-64" width="22" height="12" rx="3" fill="url(#brass)" stroke="#643d1b" stroke-width="2.5"/>
+      <path d="M-5-62v7M0-62v7M5-62v7" stroke="#9e6124" stroke-width="2.1"/>
+    </g>
+    <circle r="57.5" fill="url(#brass)" stroke="#693617" stroke-width="3"/>
+    <circle r="54" fill="none" stroke="#fff1a7" stroke-width="1.6"/>
+    <circle r="49.5" fill="url(#sea)" stroke="#723d19" stroke-width="3.2"/>
+    <circle r="47.5" fill="none" stroke="#e9b55b" stroke-width="1.4"/>
+    <g fill="none" stroke="#fff1c1" stroke-width="1.65">
+      <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+      <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    </g>
+    <circle r="28" fill="none" stroke="#59b0aa" stroke-width="1.7"/>
+    <use href="#axes" transform="rotate(45) scale(.71)"/>
+    <use href="#axes"/>
+    <g transform="rotate(34)" stroke-linejoin="round">
+      <path d="M0-47 13 0 0 47-13 0Z" fill="#fff7d9" stroke="#071d2b" stroke-width="4"/>
+      <path d="M0 0H13L0 47Z" fill="#99cfd4"/>
+      <path d="M-13 0 0-47 13 0Z" fill="#ff6341"/>
+      <path d="M0-47V0H13Z" fill="#c62016"/>
+      <path d="M-12 0 0-47" fill="none" stroke="#ffac6f" stroke-width="1.6"/>
+      <circle r="9" fill="url(#brass)" stroke="#48230e" stroke-width="2.7"/>
+      <circle r="4" fill="#163746"/><circle cx="-1" cy="-2" r="1.6" fill="#fffedb"/>
+    </g>
+  </g>
+</svg>
