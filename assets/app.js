@@ -3,7 +3,7 @@
 const root=document.documentElement;
 const $=q=>document.querySelector(q);
 const all=q=>[...document.querySelectorAll(q)];
-const it=root.lang==='it';
+const languages=Array.from($('#lang').options,o=>o.value).filter(l=>l!=='auto');
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 const theme=$('#theme');
 function applyTheme(){
@@ -15,14 +15,15 @@ applyTheme();
 theme.onchange=()=>{applyTheme();save('md-appearance',theme.value)};
 $('#lang').onchange=event=>{
   const prefer=event.target.value;
-  const code=prefer==='auto'?(navigator.language.toLowerCase().startsWith('it')?'it':'en'):prefer;
+  const browser=(navigator.languages||[navigator.language]).map(s=>s.toLowerCase().split('-')[0]).find(l=>languages.includes(l));
+  const code=prefer==='auto'?(browser||'en'):prefer;
   save('md-'+root.dataset.site+'-lang',prefer);
   const peer=[['lanzarote-e-la-graciosa','lanzarote-and-la-graciosa'],['isole-non-visitate','unvisited-islands'],['vivrei-alle-canarie','living-in-the-canary-islands']].find(pair=>pair.includes(location.hash.slice(1)));
-  const hash=peer?'#'+peer[code==='en'?1:0]:location.hash;
+  const hash=peer?'#'+peer[code==='it'?0:1]:location.hash;
   location.href='../'+code+'/'+(location.pathname.split('/').pop()||'index.html')+location.search+hash;
 };
 const find=$('#find'),query=$('#query'),results=$('#results');
-const clean=t=>t.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’\-]/g,' ');
+const clean=t=>t.toLocaleLowerCase(root.lang).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/['’\-]/g,' ');
 function findMatches(){
   let terms=clean(query.value.trim()).split(/\s+/);
   results.replaceChildren();
@@ -34,7 +35,7 @@ function findMatches(){
     a.href=href;strong.textContent=label;sub.textContent=(i?'…':'')+body.slice(i,i+130).trim()+(i+130<body.length?'…':'');
     a.append(strong,sub);a.onclick=()=>find.close();results.append(a);
   }
-  if(!results.children.length)results.textContent=it?'Nessun risultato. Prova con un’altra parola.':'No results. Try another word.';
+  if(!results.children.length)results.textContent=results.dataset.empty;
   results.scrollTop=0;
 }
 $('#search').onclick=()=>{query.value='';findMatches();find.showModal();query.focus()};
