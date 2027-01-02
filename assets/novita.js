@@ -1,7 +1,7 @@
 /* Mondiversi · the current editorial batch has no expiry or read state. */
 (() => {
   'use strict';
-  const config={"id":"travel","projects":{"travel":{"root":"https://travels.mondiversi.me/","items":[],"view":"journal","edition":"2027-01-01"}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]}};
+  const config={"id":"travel","projects":{"travel":{"root":"https://travels.mondiversi.me/","items":[],"view":"journal","edition":"2027-01-01"}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]},"resources":{"selector":"#main .banner .lead","urls":{"it":"https://www.youtube.com/playlist?list=PL50ZWz7r69iapVGhH5tEVX2ojIcZJxSsb","en":"https://www.youtube.com/playlist?list=PLbU5XmyrY_f0"},"labels":{"it":"Guarda i video","en":"Watch videos","de":"Videos ansehen","es":"Ver vídeos","fr":"Voir les vidéos","pt":"Ver vídeos","nl":"Video’s bekijken","pl":"Obejrzyj filmy","ru":"Смотреть видео","el":"Δείτε τα βίντεο","tr":"Videoları izle","ar":"شاهد الفيديوهات","fa":"تماشای ویدیوها","he":"לצפייה בסרטונים","hi":"वीडियो देखें","id":"Tonton video","sw":"Tazama video","ja":"動画を見る","ko":"동영상 보기","zh":"观看视频"}}};
   const root=document.documentElement;
   const mode=config.id, site=mode==='web', spec=config.projects[mode];
   const find=(sel,from=document)=>from.querySelector(sel);
@@ -100,6 +100,40 @@
       time.textContent=new Intl.DateTimeFormat(l,{day:'numeric',month:'long',year:'numeric',calendar:'gregory',timeZone:'UTC'}).format(new Date(time.dateTime+'T12:00:00Z'));
     }
   }
+  // Bind a single resource to each course landing page, including client-side navigation.
+  function resources(l){
+    const data=config.resources;
+    if(!data)return;
+    const target=find(data.selector);
+    if(!target)return;
+    const lang=l==='it'?'it':'en';
+    const link=(href,text,style='')=>{
+      const a=el('a',style);a.href=href;a.textContent=text;return a;
+    };
+    let a=find('.md-watch',mode==='assimil'?target.parentElement:target);
+    if(!a){
+      a=link('','','md-watch');
+      a.rel='noopener noreferrer';a.target='_blank';
+      a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.7a1 1 0 0 1 1.5-.85l12 7.3a1 1 0 0 1 0 1.7l-12 7.3A1 1 0 0 1 7 19.3Z"/></svg><span></span>';
+      if(mode==='assimil')target.after(a);
+      else target.append(a);
+    }
+    const label=data.labels[l]||data.labels.en;
+    if(a.lastChild.textContent!==label)a.lastChild.textContent=label;
+    a.hreflang=lang;a.href=data.urls[lang];
+    if(mode!=='gold')return;
+    const hero=target.closest('.hero');
+    if(!hero||hero.nextElementSibling?.dataset.story===l)return;
+    const [title,excerpt,earlier]=data.story[l]||data.story.en;
+    const section=el('section','md-story');section.dataset.story=l;
+    const header=el('h2',''),p=el('p','');
+    header.append(link(l+'/how-i-rediscovered-gold.html',title));
+    p.textContent=excerpt;
+    section.append(header,p,link(l+'/when-gold-seemed-only-for-the-rich.html',earlier));
+    if(hero.nextElementSibling?.dataset.story)hero.nextElementSibling.remove();
+    hero.after(section);
+  }
+
   function sync(){
     const l=language(),word=config.labels[l][0];
     if(site){
@@ -123,6 +157,7 @@
       return;
     }
     projectHeader(l);
+    resources(l);
     const base=location.protocol==='file:'?new URL(mode==='gold'?'./':(location.pathname.match(/\/[a-z]{2}\/[^/]*$/)?'../':'./'),document.baseURI):new URL(spec.root,location);
     if(location.protocol!=='file:'&&base.origin!==location.origin){
       base.protocol=location.protocol;base.host=location.host;
